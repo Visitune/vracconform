@@ -22,6 +22,7 @@ interface IdtfUpdatesViewProps {
   lastCached: boolean;
   loading: boolean;
   error: string | null;
+  canRefresh: boolean;
   unseenIds: Set<string>;
   onRefresh: () => void;
   onMarkAllSeen: () => void;
@@ -61,6 +62,7 @@ export function IdtfUpdatesView({
   lastCached,
   loading,
   error,
+  canRefresh,
   unseenIds,
   onRefresh,
   onMarkAllSeen,
@@ -139,15 +141,21 @@ export function IdtfUpdatesView({
               Tout marquer lu ({unseenIds.size})
             </button>
           )}
-          <button
-            type="button"
-            onClick={onRefresh}
-            disabled={loading}
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#0F5C4D] hover:bg-[#0B463B] disabled:opacity-60 rounded-lg transition-colors min-h-[42px]"
-          >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-            {loading ? 'Vérification...' : 'Vérifier les mises à jour'}
-          </button>
+          {canRefresh ? (
+            <button
+              type="button"
+              onClick={onRefresh}
+              disabled={loading}
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#0F5C4D] hover:bg-[#0B463B] disabled:opacity-60 rounded-lg transition-colors min-h-[42px]"
+            >
+              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+              {loading ? 'Vérification...' : 'Vérifier les mises à jour'}
+            </button>
+          ) : (
+            <span className="inline-flex items-center px-3.5 py-2.5 text-xs font-semibold text-slate-600 bg-slate-100 rounded-lg min-h-[42px]">
+              Instantané statique sur GitHub Pages
+            </span>
+          )}
         </div>
       </div>
 
@@ -163,6 +171,12 @@ export function IdtfUpdatesView({
             <>
               <span>·</span>
               <span className="text-slate-500">Cache serveur (15 min)</span>
+            </>
+          )}
+          {!canRefresh && (
+            <>
+              <span>·</span>
+              <span className="text-slate-500">Actualisation depuis le serveur local</span>
             </>
           )}
           {unseenIds.size > 0 && (
@@ -204,14 +218,16 @@ export function IdtfUpdatesView({
               <p className="text-sm text-slate-600">
                 Aucun bulletin chargé pour le moment.
               </p>
-              <button
-                type="button"
-                onClick={onRefresh}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#0F5C4D] rounded-lg hover:bg-[#0B463B]"
-              >
-                <RefreshCw className="w-3.5 h-3.5" />
-                Lancer la capture
-              </button>
+              {canRefresh && (
+                <button
+                  type="button"
+                  onClick={onRefresh}
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#0F5C4D] rounded-lg hover:bg-[#0B463B]"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  Lancer la capture
+                </button>
+              )}
             </div>
           ) : (
             <div className="space-y-3">

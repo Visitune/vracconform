@@ -269,6 +269,7 @@ export default function App() {
                 lastCached={idtf.lastCached}
                 loading={idtf.loading}
                 error={idtf.error}
+                canRefresh={idtf.canRefresh}
                 unseenIds={idtf.unseenIds}
                 onRefresh={() => void idtf.checkUpdates(true)}
                 onMarkAllSeen={idtf.markAllSeen}

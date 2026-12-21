@@ -9,6 +9,14 @@ import {
 const SNAPSHOT_KEY = 'vracconform_idtf_snapshot_v1';
 const SEEN_KEY = 'vracconform_idtf_seen_v1';
 const CUSTOM_PRODUCTS_KEY = 'vracconform_idtf_custom_products_v1';
+const STATIC_SNAPSHOT_URL = './api/idtf-updates.json';
+
+function isGitHubPages(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    window.location.hostname.endsWith('.github.io')
+  );
+}
 
 interface StoredSnapshot {
   fetchedAt: string;
@@ -90,10 +98,24 @@ export function useIdtfUpdates() {
     setLoading(true);
     setError(null);
     try {
-      const url = forceRefresh
+      const onStaticHosting = isGitHubPages();
+      const url = onStaticHosting
+        ? STATIC_SNAPSHOT_URL
+        : forceRefresh
         ? '/api/idtf-updates?refresh=1'
         : '/api/idtf-updates';
       const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) {
+        throw new Error(
+          onStaticHosting
+            ? 'Aucun instantané IDTF publié pour le moment.'
+            : `Le serveur IDTF a répondu HTTP ${res.status}.`
+        );
+      }
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error('Le serveur IDTF n’a pas renvoyé de données JSON.');
+      }
       const data = await res.json();
 
       if (Array.isArray(data?.newsletters) && data.newsletters.length > 0) {
@@ -119,8 +141,6 @@ export function useIdtfUpdates() {
 
       if (data?.error) {
         setError(String(data.error));
-      } else if (!res.ok) {
-        setError('Impossible de joindre le flux officiel ICRT/IDTF.');
       }
     } catch (err) {
       setError(
@@ -197,5 +217,6 @@ export function useIdtfUpdates() {
     customAsProductEntries,
     addCustomProduct,
     deleteCustomProduct,
+    canRefresh: !isGitHubPages(),
   };
 }
