@@ -1,0 +1,78 @@
+# VracConform
+
+VracConform est une application locale de contrôle des bons de lavage et certificats ECD pour les transports de vrac alimentaire. Elle compare le produit précédent, le produit déclaré et le protocole de lavage avec les référentiels activés, puis produit une décision **conforme**, **sous réserve** ou **refusée**.
+
+## Démarrage
+
+Prérequis : Node.js 20 ou une version plus récente.
+
+```bash
+npm install
+npm run dev
+```
+
+L’application est ensuite disponible à l’adresse indiquée par Vite, généralement `http://localhost:3000`.
+
+Pour vérifier le projet avant livraison :
+
+```bash
+npm run lint
+npm run build
+```
+
+## PWA et mode hors connexion
+
+Après une première ouverture en ligne, l’application peut être installée sur une tablette ou un téléphone depuis le menu du navigateur (**Installer l’application** ou **Ajouter à l’écran d’accueil**). Le service worker met en cache l’interface et les ressources de l’application afin de permettre l’ouverture hors connexion.
+
+Les contrôles et les pièces jointes restent disponibles hors connexion grâce au stockage local du navigateur. La veille ICRT / IDTF nécessite une connexion pour actualiser ses données ; elle conserve toutefois son dernier cache local.
+
+## Publication GitHub Pages
+
+Le workflow `.github/workflows/deploy-pages.yml` construit et publie automatiquement l’application à chaque push sur `main`.
+
+Dans les réglages du dépôt GitHub, choisir **Settings → Pages → Source: GitHub Actions**. Après le premier déploiement, l’URL sera de la forme `https://<compte>.github.io/<nom-du-repo>/`.
+
+## Utilisation au quai
+
+### Contrôle express — parcours recommandé
+
+1. Ouvrir **Vérifier un bon**. Le mode **Contrôle express** est sélectionné par défaut.
+2. Choisir le produit précédent (N-1), le produit déclaré (N) et le type de contenant.
+3. Sélectionner le niveau de lavage réellement indiqué sur le bon.
+4. Photographier le bon ou importer sa photo / son PDF.
+5. Confirmer les quatre contrôles terrain : visuel, odeur, fuite et corps étrangers.
+6. Lire le verdict automatique en haut de l’écran, puis cliquer sur **Enregistrer sur cet appareil**.
+
+Le verdict est recalculé immédiatement. Un écart bloquant entraîne un refus automatique ; un point majeur non levé donne une décision **sous réserve**.
+
+### Vérification complète
+
+Utiliser **Vérification complète** lorsque la réception nécessite une traçabilité détaillée. Ce mode permet de renseigner :
+
+- les référentiels applicables ;
+- l’état du compartiment, la station de lavage, l’eau et le certificat ECD ;
+- les codes EFTCO présents sur le certificat ;
+- la requalification LR1 et les contrôles allergènes ;
+- le chauffeur, le transporteur, les scellés, le contrôleur et les observations.
+
+Le panneau **Résultat de l’audit contradictoire** explique chaque écart et affiche les étapes techniques attendues.
+
+## Fonctions complémentaires
+
+- **Archive locale** : retrouver les contrôles enregistrés, rouvrir une vérification, exporter une sauvegarde JSON ou importer une sauvegarde.
+- **Veille ICRT / IDTF** : consulter les actualités mises en cache et ajouter des produits IDTF locaux.
+- **Techniques & EFTCO** : retrouver les repères opérationnels de lavage et de séchage.
+- **Base LR / IDTF** : consulter le catalogue des produits et les régimes associés.
+- **Allergènes & PDF** : accéder aux ressources documentaires disponibles dans l’application.
+
+## Données et confidentialité
+
+Les contrôles et les pièces jointes sont conservés dans le navigateur utilisé, notamment via le stockage local et IndexedDB. Ils ne sont pas envoyés vers un serveur externe par défaut. Une sauvegarde JSON régulière est recommandée avant de vider les données du navigateur ou de changer d’appareil.
+
+## Structure du projet
+
+- `src/App.tsx` : navigation et composition de l’application.
+- `src/components/VerifyCertificateView.tsx` : parcours express et vérification complète.
+- `src/lib/validationEngine.ts` : calcul du régime requis et audit du certificat.
+- `src/hooks/` : archive locale et synchronisation de la veille IDTF.
+- `src/data/referenceData.ts` : référentiels et données de base.

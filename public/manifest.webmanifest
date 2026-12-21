@@ -1,0 +1,26 @@
+{
+  "name": "VracConform — Contrôle des bons de lavage",
+  "short_name": "VracConform",
+  "description": "Contrôle local des certificats ECD et bons de lavage pour le vrac alimentaire.",
+  "lang": "fr-FR",
+  "dir": "ltr",
+  "display": "standalone",
+  "background_color": "#F7F8FA",
+  "theme_color": "#0F5C4D",
+  "start_url": "./",
+  "scope": "./",
+  "icons": [
+    {
+      "src": "./pwa-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./pwa-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "VracConform",
+  "description": "Validation interactive des lavages citernes et bennes vrac (ICRT/IDTF, GPH Annexe 9, FNTR/APLICA EFTCO), contrôle à la réception et archivage des bons de lavage (ECD).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
