@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * *'
 
 permissions:
   contents: read
@@ -28,6 +30,9 @@ jobs:
 
       - name: Installer les dépendances
         run: npm install --legacy-peer-deps
+
+      - name: Capturer le flux IDTF pour GitHub Pages
+        run: npx tsx scripts/generate-idtf-snapshot.ts
 
       - name: Construire l’application
         run: npm run build

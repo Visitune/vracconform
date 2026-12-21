@@ -1,7 +1,121 @@
 {
   "sourceUrl": "https://www.icrt-idtf.com/news/",
-  "fetchedAt": "",
-  "cached": true,
-  "newsletters": [],
-  "error": "La veille automatique IDTF nécessite le serveur local VracConform. Ouvrez le site officiel ou utilisez le mode d’intégration locale pour ajouter une mise à jour."
+  "fetchedAt": "2026-12-21T22:40:11.692Z",
+  "cached": false,
+  "newsletters": [
+    {
+      "id": "international-database-for-transport-of-feed-idtf-newsletter-2-2026",
+      "title": "International Database for Transport of Feed (IDTF) – Newsletter 2/2026",
+      "url": "https://www.icrt-idtf.com/international-database-for-transport-of-feed-idtf-newsletter-2-2026/",
+      "publishedDate": "24-09-2026",
+      "isoDate": "2026-09-24",
+      "summary": "To ensure continuous updating of the IDTF database, the International Committee for Road Transport (GMP+ International, OVOCOM, QS, Oqualim, EFISC-GTP, AIC and AMA) decided on the execution of several changes in the IDTF. These changes are now implemented in the IDTF ( www.icrt-idtf.com ). Further information on the changes can be found below. At the request of the companies, products and their cleaning regime are entered into the IDTF as soon as these are agreed by the ICRT. The date on which the change was entered in the IDTF is indicated by the ‘publication date’. The date on which the cleaning regime becomes mandatory is indicated with ‘mandatory from’.",
+      "attachments": [
+        {
+          "kind": "new_products",
+          "label": "Nouveaux produits classés IDTF (Table 1)",
+          "url": "https://www.gmpplus.org/media/demhsify/tabel-1-20260917-en.pdf"
+        },
+        {
+          "kind": "modifications",
+          "label": "Modifications de produits classés IDTF (Table 2)",
+          "url": "https://www.gmpplus.org/media/5banmeq2/tabel-2-20260917-en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "international-database-for-transport-of-feed-idtf-newsletter-1-2026",
+      "title": "International Database for Transport of Feed (IDTF) – Newsletter 1/2026",
+      "url": "https://www.icrt-idtf.com/international-database-for-transport-of-feed-idtf-newsletter-1-2026/",
+      "publishedDate": "02-04-2026",
+      "isoDate": "2026-04-02",
+      "summary": "To ensure the continuous updating of the IDTF database, the International Committee for Road Transport (GMP+ International, OVOCOM, QS, Oqualim, EFISC-GTP, AIC and AMA) has decided to implement several changes in the IDTF. These changes are now implemented to the IDTF ( www.icrt-idtf.com ). Further information on the changes can be found below. At the request of the companies, products and their cleaning regimes are entered into the IDTF as soon as they are approved by the ICRT. The date on which the change is entered into the IDTF is indicated as the ‘publication date’. The date on which the cleaning regime becomes mandatory is indicated as ‘mandatory from’.",
+      "attachments": [
+        {
+          "kind": "new_products",
+          "label": "Nouveaux produits classés IDTF (Table 1)",
+          "url": "https://www.gmpplus.org/media/hvvdkczr/tabel-1-20260402-en.pdf"
+        },
+        {
+          "kind": "modifications",
+          "label": "Modifications de produits classés IDTF (Table 2)",
+          "url": "https://www.gmpplus.org/media/txadg1bo/tabel-2-20260402-en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "international-database-for-transport-of-feed-idtf-newsletter-3-2025",
+      "title": "International Database for Transport of Feed (IDTF) – Newsletter 3/2025",
+      "url": "https://www.icrt-idtf.com/international-database-for-transport-of-feed-idtf-newsletter-3-2025/",
+      "publishedDate": "10-10-2025",
+      "isoDate": "2025-10-10",
+      "summary": "To ensure continuous updating of the IDTF database, the International Committee for Road Transport (GMP+ International, OVOCOM, QS, Qualimat Transport, EFISC-GTP, AIC and AMA) decided on the execution of several changes in the IDTF. At the request of the companies, products and their cleaning regime are entered in the IDTF as soon as these are agreed by the ICRT. The date on which the change was entered in the IDTF is indicated by the ‘publication date’. The date on which the cleaning regime becomes mandatory is indicated with ‘mandatory from’.",
+      "attachments": [
+        {
+          "kind": "new_products",
+          "label": "Nouveaux produits classés IDTF (Table 1)",
+          "url": "https://www.gmpplus.org/media/nqldunle/tabel-1-20251009-en.pdf"
+        },
+        {
+          "kind": "modifications",
+          "label": "Modifications de produits classés IDTF (Table 2)",
+          "url": "https://www.gmpplus.org/media/1vsjarp1/tabel-2-20251009-en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "international-database-for-transport-of-feed-idtf-newsletter-2-2025",
+      "title": "International Database for Transport of Feed (IDTF) – Newsletter 2/2025",
+      "url": "https://www.icrt-idtf.com/international-database-for-transport-of-feed-idtf-newsletter-2-2025/",
+      "publishedDate": "17-06-2025",
+      "isoDate": "2025-06-17",
+      "summary": "To ensure continuous updating of the IDTF database, the International Committee for Road Transport (GMP+ International, OVOCOM, QS, Oqualim, EFISC-GTP, AIC and AMA) decided on the execution of several changes in the IDTF. These changes are now implemented in the IDTF (www.icrt-idtf.com). Further information on the changes can be found below. At the request of the companies, products and their cleaning regime are entered in the IDTF as soon as these are agreed by the ICRT. The date on which the change was entered in the IDTF is indicated by the ‘publication date’. The date on which the cleaning regime becomes mandatory is indicated with ‘mandatory from’.",
+      "attachments": [
+        {
+          "kind": "new_products",
+          "label": "Nouveaux produits classés IDTF (Table 1)",
+          "url": "https://www.gmpplus.org/media/b1ylcfh4/tabel-1-20250617-en.pdf"
+        },
+        {
+          "kind": "modifications",
+          "label": "Modifications de produits classés IDTF (Table 2)",
+          "url": "https://www.gmpplus.org/media/od3b12ze/tabel-2-20250617-en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "international-database-for-transport-of-feed-idtf-newsletter-1-2025",
+      "title": "International Database for Transport of Feed (IDTF) – Newsletter 1/2025",
+      "url": "https://www.icrt-idtf.com/international-database-for-transport-of-feed-idtf-newsletter-1-2025/",
+      "publishedDate": "06-03-2025",
+      "isoDate": "2025-03-06",
+      "summary": "To ensure continuous updating of the IDTF database, the International Committee for Road Transport (GMP+ International, OVOCOM, QS, Qualimat, EFISC-GTP, AIC and AMA) decided on the execution of changes in the IDTF (www.icrt-idtf.com). For the IDTF-No. 30047 “All feed additives approved in the EU (transported in bulk)” the list of feed materials under “Description” will be deleted, as it is not practicable to list all",
+      "attachments": []
+    },
+    {
+      "id": "international-database-for-transport-of-feed-idtf-newsletter-3-2024",
+      "title": "International Database for Transport of Feed (IDTF) – Newsletter 3/2024",
+      "url": "https://www.icrt-idtf.com/international-database-for-transport-of-feed-idtf-newsletter-3-2024/",
+      "publishedDate": "02-12-2024",
+      "isoDate": "2024-12-02",
+      "summary": "To ensure continuous updating of the IDTF database, the International Committee for Road Transport (GMP+ International, OVOCOM, QS, Qualimat, EFISC-GTP, AIC and AMA) decided on the execution of changes in the IDTF (www.icrt-idtf.com). Further information on the changes can be found below. At the request of the companies, products and their cleaning regime are entered in the IDTF as soon as these are agreed by the ICRT. The date on which the change was entered in the IDTF is indicated by the ‘publication date’. The date on which the cleaning regime becomes mandatory is indicated with ‘mandatory from’.",
+      "attachments": [
+        {
+          "kind": "new_products",
+          "label": "Nouveaux produits classés IDTF (Table 1)",
+          "url": "https://www.gmpplus.org/media/krvlswlp/tabel-1-20241202-en.pdf"
+        },
+        {
+          "kind": "modifications",
+          "label": "Modifications de produits classés IDTF (Table 2)",
+          "url": "https://www.gmpplus.org/media/yusbvdo4/tabel-2-20241202-en.pdf"
+        },
+        {
+          "kind": "document",
+          "label": "Amendments and clarifications in classified products in the IDTF",
+          "url": "https://www.gmpplus.org/media/ctybirrv/tabel-3-20241202-en.pdf"
+        }
+      ]
+    }
+  ]
 }

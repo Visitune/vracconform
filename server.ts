@@ -1,7 +1,7 @@
 import express from 'express';
 import path from 'path';
 import fs from 'fs';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 import { createServer as createViteServer } from 'vite';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -184,7 +184,7 @@ function parseNewsletterPage(url: string, html: string): IdtfNewsletter | null {
   };
 }
 
-async function fetchIdtfUpdates(forceRefresh = false): Promise<IdtfFeedPayload> {
+export async function fetchIdtfUpdates(forceRefresh = false): Promise<IdtfFeedPayload> {
   const now = Date.now();
   if (!forceRefresh && cache && now - cache.timestamp < CACHE_TTL_MS) {
     return { ...cache.payload, cached: true };
@@ -281,7 +281,12 @@ async function startServer() {
   });
 }
 
-startServer().catch((err) => {
-  console.error('Échec démarrage serveur:', err);
-  process.exit(1);
-});
+const isDirectRun =
+  process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+
+if (isDirectRun) {
+  startServer().catch((err) => {
+    console.error('Échec démarrage serveur:', err);
+    process.exit(1);
+  });
+}
