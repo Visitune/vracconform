@@ -34,16 +34,16 @@ Dans les réglages du dépôt GitHub, choisir **Settings → Pages → Source: G
 
 ## Utilisation au quai
 
-### Contrôle express — parcours recommandé
+### Contrôle express — pré-contrôle rapide
 
 1. Ouvrir **Vérifier un bon**. Le mode **Contrôle express** est sélectionné par défaut.
 2. Choisir le produit précédent (N-1), le produit déclaré (N) et le type de contenant.
 3. Sélectionner le niveau de lavage réellement indiqué sur le bon.
 4. Photographier le bon ou importer sa photo / son PDF.
 5. Confirmer les quatre contrôles terrain : visuel, odeur, fuite et corps étrangers.
-6. Lire le verdict automatique en haut de l’écran, puis cliquer sur **Enregistrer sur cet appareil**.
+6. Lire le pré-contrôle en haut de l’écran. En cas de blocage, ne pas réceptionner ; sinon ouvrir **Vérification complète** pour prendre la décision finale et archiver le contrôle.
 
-Le verdict est recalculé immédiatement. Un écart bloquant entraîne un refus automatique ; un point majeur non levé donne une décision **sous réserve**.
+Le pré-contrôle est recalculé immédiatement. Il ne valide que les incompatibilités produit/protocole et les contrôles terrain essentiels ; il ne remplace pas l’audit des codes EFTCO, des documents, des scellés ou des allergènes.
 
 ### Vérification complète
 

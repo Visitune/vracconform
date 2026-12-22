@@ -42,6 +42,7 @@ import {
   evaluateWashCompliance,
   getDecisionMeta,
   getRegimeBadgeClass,
+  isRegimeSufficient,
 } from '../lib/validationEngine';
 
 interface VerifyCertificateViewProps {
@@ -236,6 +237,31 @@ export function VerifyCertificateView({
   const finalDecision: ReceptionDecision =
     decisionOverride === 'AUTO' ? audit.verdict : decisionOverride;
   const finalDecisionMeta = getDecisionMeta(finalDecision);
+  const expressBlockingReasons = useMemo(() => {
+    const reasons: string[] = [];
+    if (validation.requiredRegime === 'INTERDIT') {
+      reasons.push('Le produit précédent est interdit par le référentiel sélectionné.');
+    } else if (!isRegimeSufficient(appliedRegime, validation.requiredRegime)) {
+      reasons.push(
+        `Le niveau indiqué (${appliedRegime}) est inférieur au niveau exigé (${validation.requiredRegime}).`
+      );
+    }
+    if (!visualCheckOk) reasons.push('Le contrôle visuel n’est pas conforme.');
+    if (!olfactoryCheckOk) reasons.push('Une odeur résiduelle a été signalée.');
+    if (!noLeakOk) reasons.push('Une fuite hydraulique ou de carburant a été signalée.');
+    if (!foreignBodyCheckOk) reasons.push('Un corps étranger ou un nuisible a été signalé.');
+    return reasons;
+  }, [
+    appliedRegime,
+    foreignBodyCheckOk,
+    noLeakOk,
+    olfactoryCheckOk,
+    validation.requiredRegime,
+    visualCheckOk,
+  ]);
+  const expressHasBlockingIssue = expressBlockingReasons.length > 0;
+  const expressTone = expressHasBlockingIssue ? 'REFUSE' : 'SOUS_RESERVE';
+  const displayedTone = verificationMode === 'express' ? expressTone : audit.verdict;
 
   const toggleReferential = (id: ReferentialId) => {
     setReferentials((prev) => {
@@ -417,7 +443,7 @@ export function VerifyCertificateView({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl p-2">
         <div className="px-2">
           <p className="text-xs font-bold text-slate-900">Choisissez votre niveau de contrôle</p>
-          <p className="text-[11px] text-slate-500">Le mode express suffit pour décider au quai. Les détails restent accessibles.</p>
+          <p className="text-[11px] text-slate-500">Le mode express détecte les blocages immédiats. La décision finale se fait dans le contrôle complet.</p>
         </div>
         <div className="grid grid-cols-2 gap-1 bg-slate-100 rounded-lg p-1 shrink-0">
           <button
@@ -450,17 +476,17 @@ export function VerifyCertificateView({
       {/* Verdict banner sticky on mobile/desktop inside flow */}
       <section
         className={`rounded-xl border p-4 md:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 ${
-          audit.verdict === 'CONFORME'
+          displayedTone === 'CONFORME'
             ? 'bg-emerald-50/80 border-emerald-200'
-            : audit.verdict === 'SOUS_RESERVE'
+            : displayedTone === 'SOUS_RESERVE'
             ? 'bg-amber-50/80 border-amber-200'
             : 'bg-red-50/80 border-red-200'
         }`}
       >
         <div className="flex items-start gap-3">
-          {audit.verdict === 'CONFORME' ? (
+          {displayedTone === 'CONFORME' ? (
             <CheckCircle2 className="w-6 h-6 text-emerald-700 shrink-0 mt-0.5" />
-          ) : audit.verdict === 'SOUS_RESERVE' ? (
+          ) : displayedTone === 'SOUS_RESERVE' ? (
             <AlertTriangle className="w-6 h-6 text-amber-700 shrink-0 mt-0.5" />
           ) : (
             <XCircle className="w-6 h-6 text-red-700 shrink-0 mt-0.5" />
@@ -468,7 +494,11 @@ export function VerifyCertificateView({
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm font-bold text-slate-900">
-                Verdict automatique : {getDecisionMeta(audit.verdict).label}
+                {verificationMode === 'express'
+                  ? expressHasBlockingIssue
+                    ? 'Pré-contrôle express : refus immédiat'
+                    : 'Pré-contrôle express favorable : détails à compléter'
+                  : `Verdict automatique : ${getDecisionMeta(audit.verdict).label}`}
               </span>
               <span
                 className={`font-mono text-xs font-bold px-2 py-0.5 rounded border ${getRegimeBadgeClass(
@@ -482,28 +512,29 @@ export function VerifyCertificateView({
               </span>
             </div>
             <p className="text-xs text-slate-700 tabular-nums">
-              {audit.blockingCount} écart(s) bloquant(s) · {audit.warningCount}{' '}
-              point(s) majeur(s) à lever · {audit.passedCount} contrôle(s) validé(s)
-              {validation.requiredEftcoCodes.length > 0 && (
-                <>
-                  {' '}
-                  · EFTCO :{' '}
-                  {validation.requiredEftcoCodes.length -
-                    audit.missingEftcoCodes.length}
-                  /{validation.requiredEftcoCodes.length}
-                </>
+              {verificationMode === 'express'
+                ? expressHasBlockingIssue
+                  ? `${expressBlockingReasons.length} écart(s) bloquant(s) identifié(s) · ne pas réceptionner`
+                  : 'Aucun écart immédiat · les contrôles documentaires et EFTCO restent à effectuer'
+                : `${audit.blockingCount} écart(s) bloquant(s) · ${audit.warningCount} point(s) majeur(s) à lever · ${audit.passedCount} contrôle(s) validé(s)`}
+              {verificationMode === 'complete' && validation.requiredEftcoCodes.length > 0 && (
+                <> · EFTCO : {validation.requiredEftcoCodes.length - audit.missingEftcoCodes.length}/{validation.requiredEftcoCodes.length}</>
               )}
             </p>
           </div>
         </div>
         <button
           type="button"
-          onClick={handleSave}
-          disabled={saving}
+          onClick={verificationMode === 'express' ? () => setVerificationMode('complete') : handleSave}
+          disabled={verificationMode === 'complete' && saving}
           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0F5C4D] hover:bg-[#0B463B] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
         >
-          <Save className="w-4 h-4" />
-          {saving ? 'Enregistrement...' : 'Enregistrer sur cet appareil'}
+          {verificationMode === 'express' ? <ArrowRight className="w-4 h-4" /> : <Save className="w-4 h-4" />}
+          {verificationMode === 'express'
+            ? 'Poursuivre la vérification complète'
+            : saving
+            ? 'Enregistrement...'
+            : 'Enregistrer sur cet appareil'}
         </button>
       </section>
 
@@ -615,14 +646,40 @@ export function VerifyCertificateView({
               ))}
             </div>
 
-            <button type="button" onClick={() => setVerificationMode('complete')} className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F5C4D] hover:underline">
-              Compléter la traçabilité, les codes EFTCO et les contrôles spécifiques <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            <div className={`rounded-lg border p-3 text-xs ${
+              expressHasBlockingIssue
+                ? 'border-red-200 bg-red-50 text-red-900'
+                : 'border-amber-200 bg-amber-50 text-amber-950'
+            }`}>
+              <p className="font-bold">
+                {expressHasBlockingIssue ? 'Action immédiate requise' : 'Suite recommandée'}
+              </p>
+              {expressHasBlockingIssue ? (
+                <ul className="mt-1.5 list-disc space-y-1 pl-4">
+                  {expressBlockingReasons.map((reason) => <li key={reason}>{reason}</li>)}
+                </ul>
+              ) : (
+                <p className="mt-1.5">
+                  Aucun écart immédiat. Ouvrez la vérification complète pour confirmer les exigences documentaires, EFTCO et allergènes.
+                </p>
+              )}
+            </div>
           </section>
 
-          <p className="xl:col-span-5 text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-xl p-4">
-            Le verdict est recalculé automatiquement à chaque modification. En cas d’écart bloquant, l’acceptation ne doit pas être forcée sans justification documentée.
-          </p>
+          <aside className="xl:col-span-5 bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-3">
+            <div>
+              <h2 className="text-sm font-bold text-slate-900">Ce que le mode express ne valide pas</h2>
+              <p className="mt-1 text-xs text-slate-600">Le mode express sert à trier rapidement la réception. Il ne remplace pas l’audit final.</p>
+            </div>
+            <ul className="space-y-2 text-xs text-slate-700">
+              <li>• Codes EFTCO réellement inscrits sur le certificat</li>
+              <li>• Station, eau, exemplaires ECD et scellés</li>
+              <li>• Contrôles allergènes et requalification LR1</li>
+            </ul>
+            <button type="button" onClick={() => setVerificationMode('complete')} className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F5C4D] hover:underline">
+              Ouvrir la vérification complète <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </aside>
         </div>
       )}
 
