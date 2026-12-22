@@ -99,8 +99,8 @@ export function VerifyCertificateView({
   const [prevSearch, setPrevSearch] = useState('');
   const [prevId, setPrevId] = useState<string>('lr4_farine_ble');
   const [compartmentState, setCompartmentState] =
-    useState<CompartmentState>('residus_apres_sec');
-  const [declaredId, setDeclaredId] = useState<string>('n_mais_sans_gluten');
+    useState<CompartmentState>('residus');
+  const [declaredId, setDeclaredId] = useState<string>('n_ble_tendre');
 
   // 3. Bon de lavage / ECD présenté par le chauffeur
   const today = new Date().toISOString().slice(0, 10);
@@ -289,6 +289,12 @@ export function VerifyCertificateView({
   };
 
   const resetForm = () => {
+    setReferentials(['GPH', 'IDTF', 'FNTR_APLICA', 'ALLERGENES_UE']);
+    setVehicleType('citerne_pulverulent');
+    setPrevSearch('');
+    setPrevId('lr4_farine_ble');
+    setCompartmentState('residus');
+    setDeclaredId('n_ble_tendre');
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     setPreviewUrl(null);
     setCertificateFile(null);
@@ -619,6 +625,9 @@ export function VerifyCertificateView({
                   Aucun écart immédiat. Ouvrez la vérification complète pour confirmer les exigences documentaires, EFTCO et allergènes.
                 </p>
               )}
+              <p className="mt-2 border-t border-current/10 pt-2 text-[11px] leading-snug opacity-90">
+                {validation.summary}
+              </p>
             </div>
           </section>
 

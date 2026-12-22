@@ -44,6 +44,17 @@ Dans les réglages du dépôt GitHub, choisir **Settings → Pages → Source: G
 
 Le pré-contrôle est recalculé immédiatement. Il valide uniquement la compatibilité produit/protocole ; il ne remplace pas l’audit des contrôles terrain, des codes EFTCO, des documents, des scellés ou des allergènes.
 
+### Règle de séquence utilisée
+
+Pour un précédent **LR4** :
+
+- compartiment propre après déchargement : aucun lavage humide ;
+- résidus après déchargement : **A** ;
+- résidus restant après nettoyage à sec : **B** ;
+- résidus ou odeur après lavage à l’eau : **C**.
+
+Cette table vient de l’[Annexe 9 du Guide de bonnes pratiques d’hygiène Céréales, Oléagineux et Protéagineux](https://agriculture.gouv.fr/sites/default/files/documents/pdf/gph_cereales_oleagineux_proteagineux_20145931_0001_p000_cle01f51c.pdf#page=127). Les régimes IDTF sont des minima et doivent être vérifiés dans la [base officielle ICRT/IDTF](https://www.icrt-idtf.com/), qui précise que les exigences peuvent évoluer.
+
 ### Vérification complète
 
 Utiliser **Vérification complète** lorsque la réception nécessite une traçabilité détaillée. Ce mode permet de renseigner :

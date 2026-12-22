@@ -101,6 +101,24 @@ function getBaseRegimeFromGph(
   return 'C';
 }
 
+function getGphSequenceReason(
+  prev: ProductEntry,
+  state: CompartmentState,
+  regime: CleaningLevelCode
+): string {
+  if (prev.category !== 'LR4') return '';
+  const stateLabel =
+    state === 'propre'
+      ? 'compartiment propre après déchargement'
+      : state === 'residus'
+      ? 'résidus après déchargement'
+      : state === 'residus_apres_sec'
+      ? 'résidus restant après nettoyage à sec'
+      : 'résidus ou odeur après lavage à l’eau';
+  const regimeLabel = regime === 'AUCUN' ? 'aucun lavage humide' : `niveau ${regime}`;
+  return `GPH Annexe 9, tableau p.118 : LR4 + ${stateLabel} → ${regimeLabel}.`;
+}
+
 function escalateRegimeForDetergent(regime: CleaningLevelCode): CleaningLevelCode {
   if (regime === 'INTERDIT' || regime === 'E') return regime;
   if (regime === 'A+D' || regime === 'B+D' || regime === 'C+D') return 'C+D';
@@ -394,6 +412,8 @@ export function evaluateWashCompliance(
       ? 'Eau potable obligatoire (FNTR/APLICA §3)'
       : levelSpec?.waterRequirement ?? 'Eau potable ou eau propre CSNA';
 
+  const gphSequenceReason = getGphSequenceReason(prev, state, baseRegime);
+
   return {
     status: 'AUTORISE',
     requiredRegime: finalRegime,
@@ -413,10 +433,15 @@ export function evaluateWashCompliance(
     },
     documentationRequired,
     waterRequirement,
-    summary:
-      finalRegime === 'AUCUN'
-        ? 'Aucun lavage humide requis — contrôle visuel et olfactif (T01) obligatoire.'
-        : `Séquence minimale requise : Niveau ${finalRegime}.`,
+    summary: gphSequenceReason
+      ? `${gphSequenceReason}${
+          finalRegime !== baseRegime
+            ? ` Escalade complémentaire appliquée : niveau ${finalRegime}.`
+            : ''
+        }`
+      : finalRegime === 'AUCUN'
+      ? 'Aucun lavage humide requis — contrôle visuel et olfactif (T01) obligatoire.'
+      : `Séquence minimale requise : Niveau ${finalRegime}.`,
   };
 }
 
