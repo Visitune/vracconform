@@ -246,18 +246,10 @@ export function VerifyCertificateView({
         `Le niveau indiqué (${appliedRegime}) est inférieur au niveau exigé (${validation.requiredRegime}).`
       );
     }
-    if (!visualCheckOk) reasons.push('Le contrôle visuel n’est pas conforme.');
-    if (!olfactoryCheckOk) reasons.push('Une odeur résiduelle a été signalée.');
-    if (!noLeakOk) reasons.push('Une fuite hydraulique ou de carburant a été signalée.');
-    if (!foreignBodyCheckOk) reasons.push('Un corps étranger ou un nuisible a été signalé.');
     return reasons;
   }, [
     appliedRegime,
-    foreignBodyCheckOk,
-    noLeakOk,
-    olfactoryCheckOk,
     validation.requiredRegime,
-    visualCheckOk,
   ]);
   const expressHasBlockingIssue = expressBlockingReasons.length > 0;
   const expressTone = expressHasBlockingIssue ? 'REFUSE' : 'SOUS_RESERVE';
@@ -408,13 +400,6 @@ export function VerifyCertificateView({
     );
   }, [validation.requiredEftcoCodes, vehicleType]);
 
-  const quickCheckItems = [
-    { label: 'Contrôle visuel propre (T01)', checked: visualCheckOk, onChange: setVisualCheckOk },
-    { label: 'Absence d’odeur / flair (T01)', checked: olfactoryCheckOk, onChange: setOlfactoryCheckOk },
-    { label: 'Absence de fuite', checked: noLeakOk, onChange: setNoLeakOk },
-    { label: 'Absence de corps étrangers', checked: foreignBodyCheckOk, onChange: setForeignBodyCheckOk },
-  ];
-
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -552,12 +537,12 @@ export function VerifyCertificateView({
       )}
 
       {verificationMode === 'express' && (
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-          <section className="xl:col-span-7 bg-white border border-slate-200 rounded-xl p-5 space-y-5">
+        <div className="min-w-0 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <section className="min-w-0 xl:col-span-7 bg-white border border-slate-200 rounded-xl p-5 space-y-5">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="text-base font-bold text-slate-900">Les contrôles indispensables</h2>
-                <p className="text-xs text-slate-500 mt-1">Renseignez ces éléments pour obtenir une décision exploitable immédiatement.</p>
+                <h2 className="text-base font-bold text-slate-900">Vérification directe du protocole</h2>
+                <p className="text-xs text-slate-500 mt-1">Comparez le précédent, le produit à charger et le niveau réellement indiqué sur le bon.</p>
               </div>
               <span className="text-[11px] font-bold text-[#0F5C4D] bg-[#ECF6F3] rounded-full px-2.5 py-1 whitespace-nowrap">1 à 2 min</span>
             </div>
@@ -596,6 +581,16 @@ export function VerifyCertificateView({
                 </select>
               </label>
               <label className="block space-y-1.5">
+                <span className="text-xs font-semibold text-slate-700">État du compartiment</span>
+                <select
+                  value={compartmentState}
+                  onChange={(e) => setCompartmentState(e.target.value as CompartmentState)}
+                  className="w-full px-3 py-2.5 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F5C4D]/25 focus:border-[#0F5C4D] min-h-[44px]"
+                >
+                  {COMPARTMENT_STATES.map((state) => <option key={state.value} value={state.value}>{state.label}</option>)}
+                </select>
+              </label>
+              <label className="block space-y-1.5">
                 <span className="text-xs font-semibold text-slate-700">Niveau indiqué sur le bon</span>
                 <select
                   value={appliedRegime}
@@ -605,45 +600,6 @@ export function VerifyCertificateView({
                   {APPLIED_REGIME_OPTIONS.map((o) => <option key={o.code} value={o.code}>{o.label}</option>)}
                 </select>
               </label>
-              <label className="block space-y-1.5">
-                <span className="text-xs font-semibold text-slate-700">N° certificat ECD / bon</span>
-                <input
-                  type="text"
-                  value={ecdNumber}
-                  onChange={(e) => setEcdNumber(e.target.value)}
-                  placeholder="ex. ECD-2026-88412"
-                  className="w-full px-3 py-2.5 text-sm font-mono bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F5C4D]/25 focus:border-[#0F5C4D] min-h-[44px]"
-                />
-              </label>
-            </div>
-
-            <div className="border-t border-slate-100 pt-4 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <p className="text-xs font-bold text-slate-900">Preuve du lavage</p>
-                  <p className="text-[11px] text-slate-500">Photo ou PDF conservé localement sur cet appareil.</p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <button type="button" onClick={() => cameraInputRef.current?.click()} className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-white bg-[#0F5C4D] hover:bg-[#0B463B] rounded-lg min-h-[40px]">
-                    <Camera className="w-3.5 h-3.5" /> Photographier
-                  </button>
-                  <button type="button" onClick={() => fileInputRef.current?.click()} className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-800 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg min-h-[40px]">
-                    <Upload className="w-3.5 h-3.5" /> Importer
-                  </button>
-                </div>
-              </div>
-              <input ref={cameraInputRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => handleFileSelected(e.target.files?.[0] ?? null)} />
-              <input ref={fileInputRef} type="file" accept="image/*,application/pdf" className="hidden" onChange={(e) => handleFileSelected(e.target.files?.[0] ?? null)} />
-              {certificateFile && <p className="text-xs text-emerald-700 font-semibold">✓ {certificateFile.name}</p>}
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {quickCheckItems.map((item) => (
-                <label key={item.label} className="flex items-center gap-2.5 p-2.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50 text-xs">
-                  <input type="checkbox" checked={item.checked} onChange={(e) => item.onChange(e.target.checked)} className="accent-[#0F5C4D]" />
-                  <span className="text-slate-800">{item.label}</span>
-                </label>
-              ))}
             </div>
 
             <div className={`rounded-lg border p-3 text-xs ${
@@ -666,7 +622,7 @@ export function VerifyCertificateView({
             </div>
           </section>
 
-          <aside className="xl:col-span-5 bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-3">
+          <aside className="min-w-0 xl:col-span-5 bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-3">
             <div>
               <h2 className="text-sm font-bold text-slate-900">Ce que le mode express ne valide pas</h2>
               <p className="mt-1 text-xs text-slate-600">Le mode express sert à trier rapidement la réception. Il ne remplace pas l’audit final.</p>

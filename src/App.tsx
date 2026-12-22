@@ -228,8 +228,8 @@ export default function App() {
         )}
 
         {/* Main Content */}
-        <main className="flex-1 lg:pl-64 pb-20 lg:pb-10 print:pl-0 print:pb-0">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <main className="min-w-0 flex-1 lg:pl-64 pb-20 lg:pb-10 print:pl-0 print:pb-0">
+          <div className="min-w-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             {!isOnline && (
               <div
                 role="status"
